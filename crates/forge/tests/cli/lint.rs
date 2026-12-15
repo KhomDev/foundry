@@ -2885,3 +2885,14 @@ note[unsafe-cheatcode]: usage of unsafe cheatcodes that can perform dangerous op
 
 "#]]);
 }
+
+#[forgetest]
+fn lint_missing_file_names_path(cmd: _) {
+    cmd.args(["lint", "src/Missing.sol"]).assert_failure().stderr_eq(str![[r#"
+Error: could not resolve `src/Missing.sol`
+
+Context:
+- [..]
+
+"#]]);
+}
